@@ -32,7 +32,7 @@ h1 { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: var(--rg-brown);
 <body>
 <div class="wrap">
   <h1>Attack Angle and PullAir%, 2026</h1>
-  <p class="subtitle">Hitters with 300+ PA. Line shows the fitted relationship (r = 0.59, N = 252).</p>
+  <p class="subtitle">Hitters with 300+ PA. Line shows the fitted relationship (r = 0.59, N = 252). Dashed lines show league averages.</p>
   <div class="chart-box">
     <canvas id="chart"></canvas>
     <div id="tt"></div>
@@ -87,6 +87,31 @@ const regLinePlugin = {
   }
 };
 
+// League average lines
+const LG_AA = 9.92, LG_PA = 18.75;
+const refLinesPlugin = {
+  id: "refLines",
+  beforeDatasetsDraw(chart) {
+    const { ctx, chartArea, scales } = chart;
+    ctx.save();
+    ctx.strokeStyle = "#7f7f7f";
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1;
+    const yPx = scales.y.getPixelForValue(LG_PA);
+    ctx.beginPath(); ctx.moveTo(chartArea.left, yPx); ctx.lineTo(chartArea.right, yPx); ctx.stroke();
+    const xPx = scales.x.getPixelForValue(LG_AA);
+    ctx.beginPath(); ctx.moveTo(xPx, chartArea.top); ctx.lineTo(xPx, chartArea.bottom); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = "11px Lato, Helvetica, Arial, sans-serif";
+    ctx.fillStyle = "#7f7f7f";
+    ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.fillText("lg avg PullAir%", chartArea.right - 6, yPx - 3);
+    ctx.textBaseline = "top";
+    ctx.fillText("lg avg AA", xPx - 6, chartArea.top + 4);
+    ctx.restore();
+  }
+};
+
 const DOT_R = 5, RING = 2;
 new Chart(document.getElementById("chart"), {
   type: "scatter",
@@ -120,7 +145,7 @@ new Chart(document.getElementById("chart"), {
         grid: { color: "#e5e5e5" } }
     }
   },
-  plugins: [regLinePlugin]
+  plugins: [refLinesPlugin, regLinePlugin]
 });
 </script>
 </body>
