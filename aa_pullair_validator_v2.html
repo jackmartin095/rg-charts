@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attack Angle and PullAir%, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --rg-brown: #825a3f;
+  --text: #222;
+  --muted: #666;
+  --caption: #7f7f7f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body { font-family: "Lato", Helvetica, Arial, sans-serif; color: var(--text); font-size: 14px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 14px 10px 10px; }
+h1 { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: var(--rg-brown); line-height: 1.2; }
+.subtitle { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.4; }
+.chart-box { position: relative; width: 100%; height: 540px; }
+.caption { font-size: 11px; color: var(--caption); margin-top: 8px; text-align: left; }
+#tt { position: absolute; pointer-events: none; background: #fff; border: 1px solid #ccc; padding: 7px 9px; font-size: 12px; color: var(--text); opacity: 0; transition: opacity .1s; z-index: 10; line-height: 1.35; white-space: nowrap; }
+#tt b { font-weight: 700; }
+@media (max-width: 620px) {
+  h1 { font-size: 19px; }
+  body { font-size: 13px; }
+  .chart-box { height: 440px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Attack Angle and PullAir%, 2026</h1>
+  <p class="subtitle">Hitters with 300+ PA. Line shows the fitted relationship (r = 0.59, N = 252).</p>
+  <div class="chart-box">
+    <canvas id="chart"></canvas>
+    <div id="tt"></div>
+  </div>
+  <p class="caption">Source: Baseball Savant &middot; Jack Martin</p>
+</div>
+<script>
+const POINTS = [{"x": 15.64, "y": 34.01, "name": "Pete Crow-Armstrong", "team": "CHC", "pa": 719}, {"x": 7.68, "y": 16.74, "name": "Iv\u00e1n Herrera", "team": "STL", "pa": 710}, {"x": 15.36, "y": 19.25, "name": "Kevin Mcgonigle", "team": "DET", "pa": 709}, {"x": 15.23, "y": 17.5, "name": "Michael Busch", "team": "CHC", "pa": 708}, {"x": 20.43, "y": 30.62, "name": "Zach Neto", "team": "LAA", "pa": 702}, {"x": 14.02, "y": 25.59, "name": "Alex Bregman", "team": "CHC", "pa": 701}, {"x": 9.98, "y": 22.81, "name": "Gunnar Henderson", "team": "BAL", "pa": 700}, {"x": 8.61, "y": 15.17, "name": "Trea Turner", "team": "PHI", "pa": 699}, {"x": 7.26, "y": 10.74, "name": "Fernando Tat\u00eds", "team": "SD", "pa": 698}, {"x": 10.99, "y": 16.51, "name": "Bryan Reynolds", "team": "PIT", "pa": 698}, {"x": 12.83, "y": 28.36, "name": "Miguel Vargas", "team": "CWS", "pa": 697}, {"x": 2.63, "y": 11.78, "name": "Bo Bichette", "team": "NYM", "pa": 696}, {"x": 14.62, "y": 32.15, "name": "Kyle Schwarber", "team": "PHI", "pa": 695}, {"x": 11.56, "y": 13.6, "name": "Sal Stewart", "team": "CIN", "pa": 695}, {"x": 10.43, "y": 17.81, "name": "Pete Alonso", "team": "BAL", "pa": 694}, {"x": 10.04, "y": 19.57, "name": "Matt Olson", "team": "ATL", "pa": 693}, {"x": 11.99, "y": 16.7, "name": "Bryce Harper", "team": "PHI", "pa": 690}, {"x": 5.61, "y": 13.67, "name": "Nico Hoerner", "team": "CHC", "pa": 690}, {"x": 8.37, "y": 22.65, "name": "Junior Caminero", "team": "TB", "pa": 688}, {"x": 5.07, "y": 12.75, "name": "Otto Lopez", "team": "MIA", "pa": 688}, {"x": 12.47, "y": 25.76, "name": "Ozzie Albies", "team": "ATL", "pa": 683}, {"x": 8.53, "y": 7.89, "name": "Brice Turang", "team": "MIL", "pa": 682}, {"x": 8.34, "y": 19.68, "name": "Geraldo Perdomo", "team": "AZ", "pa": 680}, {"x": 8.01, "y": 18.97, "name": "Wilyer Abreu", "team": "BOS", "pa": 680}, {"x": 1.5, "y": 7.09, "name": "Yandy D\u00edaz", "team": "TB", "pa": 677}, {"x": 7.32, "y": 19.74, "name": "Manny Machado", "team": "SD", "pa": 675}, {"x": 7.86, "y": 16.47, "name": "Randy Arozarena", "team": "SEA", "pa": 669}, {"x": 14.04, "y": 21.31, "name": "Alec Burleson", "team": "STL", "pa": 667}, {"x": 10.59, "y": 21.18, "name": "Corbin Carroll", "team": "AZ", "pa": 667}, {"x": 6.32, "y": 15.95, "name": "Jordan Walker", "team": "STL", "pa": 666}, {"x": 13.14, "y": 20.53, "name": "Ben Rice", "team": "NYY", "pa": 664}, {"x": 8.31, "y": 16.0, "name": "Jonathan Aranda", "team": "TB", "pa": 663}, {"x": 9.72, "y": 18.48, "name": "Jackson Merrill", "team": "SD", "pa": 662}, {"x": 10.01, "y": 17.29, "name": "Jo Adell", "team": "CLE", "pa": 660}, {"x": 14.96, "y": 33.47, "name": "Isaac Paredes", "team": "HOU", "pa": 659}, {"x": 8.3, "y": 24.56, "name": "Yordan \u00c1lvarez", "team": "HOU", "pa": 658}, {"x": 16.12, "y": 27.86, "name": "Brandon Lowe", "team": "PIT", "pa": 655}, {"x": 7.47, "y": 12.95, "name": "Brandon Nimmo", "team": "TEX", "pa": 654}, {"x": 12.45, "y": 20.75, "name": "Daylen Lile", "team": "WSH", "pa": 653}, {"x": 7.67, "y": 13.4, "name": "Freddie Freeman", "team": "LAD", "pa": 653}, {"x": 6.71, "y": 13.66, "name": "Carson Benge", "team": "NYM", "pa": 653}, {"x": 8.6, "y": 15.65, "name": "Luis Arr\u00e1ez", "team": "PHI", "pa": 652}, {"x": 14.29, "y": 25.29, "name": "Cj Abrams", "team": "WSH", "pa": 652}, {"x": 8.19, "y": 18.46, "name": "Julio Rodr\u00edguez", "team": "SEA", "pa": 652}, {"x": 7.14, "y": 17.88, "name": "Josh Naylor", "team": "SEA", "pa": 649}, {"x": 12.26, "y": 18.89, "name": "Chase Meidroth", "team": "CWS", "pa": 643}, {"x": 5.93, "y": 20.97, "name": "Cole Young", "team": "SEA", "pa": 642}, {"x": 1.63, "y": 12.16, "name": "Steven Kwan", "team": "CLE", "pa": 637}, {"x": 15.67, "y": 26.8, "name": "Kazuma Okamoto", "team": "TOR", "pa": 636}, {"x": 8.37, "y": 12.14, "name": "Elly De La Cruz", "team": "CIN", "pa": 635}, {"x": 11.15, "y": 25.35, "name": "Ian Happ", "team": "CHC", "pa": 634}, {"x": 8.67, "y": 16.22, "name": "William Contreras", "team": "MIL", "pa": 634}, {"x": 13.43, "y": 29.15, "name": "Colson Montgomery", "team": "CWS", "pa": 633}, {"x": 9.5, "y": 20.22, "name": "Josh Bell", "team": "MIN", "pa": 632}, {"x": 7.69, "y": 19.67, "name": "Christian Walker", "team": "HOU", "pa": 632}, {"x": 8.89, "y": 20.73, "name": "Tj Rumfield", "team": "COL", "pa": 632}, {"x": 11.8, "y": 22.95, "name": "Brooks Lee", "team": "MIN", "pa": 632}, {"x": 5.08, "y": 9.09, "name": "Alec Bohm", "team": "PHI", "pa": 631}, {"x": 8.49, "y": 20.87, "name": "Seiya Suzuki", "team": "CHC", "pa": 629}, {"x": 11.07, "y": 19.19, "name": "Austin Riley", "team": "ATL", "pa": 629}, {"x": 11.38, "y": 21.15, "name": "Salvador P\u00e9rez", "team": "KC", "pa": 627}, {"x": 10.06, "y": 20.18, "name": "Kyle Tucker", "team": "LAD", "pa": 627}, {"x": 7.21, "y": 16.77, "name": "Michael Harris", "team": "ATL", "pa": 625}, {"x": 9.73, "y": 16.96, "name": "Rafael Devers", "team": "SF", "pa": 625}, {"x": 6.47, "y": 18.57, "name": "Mike Trout", "team": "LAA", "pa": 623}, {"x": 11.67, "y": 21.34, "name": "Ernie Clement", "team": "TOR", "pa": 622}, {"x": 9.46, "y": 22.9, "name": "Jake Burger", "team": "TEX", "pa": 620}, {"x": 9.12, "y": 23.49, "name": "Ketel Marte", "team": "AZ", "pa": 620}, {"x": 5.16, "y": 16.34, "name": "Bobby Witt", "team": "KC", "pa": 620}, {"x": 10.7, "y": 16.19, "name": "Luke Keaschall", "team": "MIN", "pa": 620}, {"x": 6.83, "y": 21.41, "name": "Jakob Marsee", "team": "MIA", "pa": 619}, {"x": 3.9, "y": 15.48, "name": "Mauricio Dub\u00f3n", "team": "ATL", "pa": 619}, {"x": 11.66, "y": 13.1, "name": "Jj Wetherholt", "team": "STL", "pa": 617}, {"x": 11.19, "y": 11.54, "name": "James Wood", "team": "WSH", "pa": 615}, {"x": 12.12, "y": 13.6, "name": "Drake Baldwin", "team": "ATL", "pa": 613}, {"x": 2.92, "y": 6.51, "name": "Chandler Simpson", "team": "TB", "pa": 612}, {"x": 14.8, "y": 30.06, "name": "Spencer Torkelson", "team": "DET", "pa": 612}, {"x": 5.85, "y": 14.65, "name": "Jarren Duran", "team": "BOS", "pa": 610}, {"x": 8.87, "y": 10.15, "name": "Nick Gonzales", "team": "PIT", "pa": 609}, {"x": 9.87, "y": 15.8, "name": "Bryson Stott", "team": "PHI", "pa": 608}, {"x": 10.65, "y": 18.27, "name": "Xander Bogaerts", "team": "SD", "pa": 606}, {"x": 13.4, "y": 21.1, "name": "Dillon Dingler", "team": "DET", "pa": 606}, {"x": 6.67, "y": 13.48, "name": "Taylor Ward", "team": "SEA", "pa": 606}, {"x": 1.1, "y": 12.42, "name": "Vladimir Guerrero", "team": "TOR", "pa": 605}, {"x": 13.44, "y": 18.35, "name": "Shohei Ohtani", "team": "LAD", "pa": 603}, {"x": 6.8, "y": 23.08, "name": "Carter Jensen", "team": "KC", "pa": 603}, {"x": 6.99, "y": 13.83, "name": "Ezequiel Duran", "team": "TEX", "pa": 599}, {"x": 12.89, "y": 30.29, "name": "Nolan Arenado", "team": "AZ", "pa": 596}, {"x": 8.57, "y": 16.02, "name": "Jake Mccarthy", "team": "COL", "pa": 595}, {"x": 9.22, "y": 20.96, "name": "Brayan Rocchio", "team": "CLE", "pa": 591}, {"x": 5.68, "y": 10.14, "name": "Xavier Edwards", "team": "MIA", "pa": 590}, {"x": 15.79, "y": 19.78, "name": "Riley Greene", "team": "DET", "pa": 589}, {"x": 9.89, "y": 18.18, "name": "Caleb Durbin", "team": "BOS", "pa": 588}, {"x": 11.78, "y": 22.93, "name": "Kody Clemens", "team": "MIN", "pa": 582}, {"x": 4.75, "y": 16.67, "name": "Jung Hoo Lee", "team": "SF", "pa": 579}, {"x": 6.57, "y": 18.56, "name": "Andy Pages", "team": "LAD", "pa": 575}, {"x": 8.67, "y": 15.15, "name": "Ceddanne Rafaela", "team": "BOS", "pa": 575}, {"x": 13.78, "y": 21.45, "name": "Jos\u00e9 Altuve", "team": "HOU", "pa": 573}, {"x": 11.06, "y": 18.21, "name": "Jake Bauers", "team": "MIL", "pa": 573}, {"x": 14.18, "y": 29.6, "name": "Hunter Goodman", "team": "COL", "pa": 571}, {"x": 9.98, "y": 16.85, "name": "Cam Smith", "team": "HOU", "pa": 569}, {"x": 9.49, "y": 11.28, "name": "Jackson Chourio", "team": "MIL", "pa": 568}, {"x": 9.93, "y": 17.18, "name": "Brandon Marsh", "team": "PHI", "pa": 563}, {"x": 13.8, "y": 22.95, "name": "Cody Bellinger", "team": "NYY", "pa": 562}, {"x": 7.7, "y": 10.92, "name": "Sam Antonacci", "team": "CWS", "pa": 558}, {"x": 17.26, "y": 27.22, "name": "Max Muncy", "team": "LAD", "pa": 556}, {"x": 4.46, "y": 16.11, "name": "Chase Delauter", "team": "CLE", "pa": 555}, {"x": 7.58, "y": 20.37, "name": "Liam Hicks", "team": "TB", "pa": 551}, {"x": 9.16, "y": 20.05, "name": "Jac Caglianone", "team": "KC", "pa": 550}, {"x": 15.09, "y": 25.25, "name": "Marcus Semien", "team": "NYM", "pa": 549}, {"x": 8.6, "y": 16.38, "name": "Gabriel Moreno", "team": "AZ", "pa": 548}, {"x": 19.39, "y": 21.24, "name": "Munetaka Murakami", "team": "CWS", "pa": 545}, {"x": 10.58, "y": 18.53, "name": "Luis Garc\u00eda", "team": "NYY", "pa": 543}, {"x": 14.14, "y": 30.17, "name": "Jj Bleday", "team": "CIN", "pa": 543}, {"x": 5.75, "y": 10.95, "name": "Lawrence Butler", "team": "ATH", "pa": 540}, {"x": 9.29, "y": 28.95, "name": "Jos\u00e9 Ram\u00edrez", "team": "CLE", "pa": 535}, {"x": 11.31, "y": 26.5, "name": "Willson Contreras", "team": "BOS", "pa": 534}, {"x": 8.79, "y": 8.72, "name": "Garrett Mitchell", "team": "MIL", "pa": 532}, {"x": 5.77, "y": 12.47, "name": "Masyn Winn", "team": "STL", "pa": 531}, {"x": 13.22, "y": 17.57, "name": "Dominic Canzone", "team": "SEA", "pa": 531}, {"x": 15.64, "y": 23.27, "name": "Jazz Chisholm", "team": "NYY", "pa": 530}, {"x": 17.54, "y": 32.65, "name": "Cal Raleigh", "team": "SEA", "pa": 529}, {"x": 10.14, "y": 18.52, "name": "Daulton Varsho", "team": "HOU", "pa": 525}, {"x": 8.34, "y": 22.8, "name": "Mookie Betts", "team": "LAD", "pa": 525}, {"x": 3.74, "y": 15.85, "name": "Isaac Collins", "team": "KC", "pa": 521}, {"x": 6.76, "y": 19.34, "name": "Jeff Mcneil", "team": "ATH", "pa": 518}, {"x": 9.63, "y": 17.89, "name": "George Springer", "team": "TOR", "pa": 517}, {"x": 10.49, "y": 17.29, "name": "Travis Bazzana", "team": "CLE", "pa": 515}, {"x": 11.09, "y": 18.79, "name": "Ezequiel Tovar", "team": "COL", "pa": 509}, {"x": 11.44, "y": 28.4, "name": "Royce Lewis", "team": "MIN", "pa": 508}, {"x": 9.93, "y": 17.32, "name": "Andr\u00e9s Gim\u00e9nez", "team": "TOR", "pa": 507}, {"x": 15.17, "y": 22.84, "name": "Kyle Stowers", "team": "MIA", "pa": 507}, {"x": 15.48, "y": 27.52, "name": "Willy Adames", "team": "SF", "pa": 505}, {"x": 13.58, "y": 23.81, "name": "Heriberto Hernandez", "team": "MIA", "pa": 503}, {"x": 11.33, "y": 19.12, "name": "Ty France", "team": "SD", "pa": 502}, {"x": 11.83, "y": 28.69, "name": "Cedric Mullins", "team": "TB", "pa": 502}, {"x": 11.74, "y": 7.69, "name": "Christian Yelich", "team": "MIL", "pa": 498}, {"x": 11.55, "y": 18.15, "name": "Matt Mclain", "team": "CIN", "pa": 497}, {"x": 18.04, "y": 22.76, "name": "Eugenio Su\u00e1rez", "team": "CIN", "pa": 497}, {"x": 5.12, "y": 11.66, "name": "Nasim Nu\u00f1ez", "team": "WSH", "pa": 494}, {"x": 9.51, "y": 13.17, "name": "A. J. Ewing", "team": "NYM", "pa": 493}, {"x": 5.07, "y": 22.41, "name": "Javier Sanoja", "team": "MIA", "pa": 490}, {"x": 10.87, "y": 13.55, "name": "Teoscar Hern\u00e1ndez", "team": "LAD", "pa": 489}, {"x": 13.67, "y": 26.35, "name": "Tristan Peters", "team": "CWS", "pa": 489}, {"x": 7.03, "y": 14.69, "name": "J. P. Crawford", "team": "SEA", "pa": 488}, {"x": 15.76, "y": 20.44, "name": "Dansby Swanson", "team": "CHC", "pa": 487}, {"x": 13.44, "y": 21.62, "name": "Trent Grisham", "team": "NYY", "pa": 485}, {"x": 13.19, "y": 21.26, "name": "Jeremy Pe\u00f1a", "team": "HOU", "pa": 484}, {"x": 5.72, "y": 19.41, "name": "Ildemaro Vargas", "team": "AZ", "pa": 483}, {"x": 9.36, "y": 24.25, "name": "Willi Castro", "team": "COL", "pa": 482}, {"x": 6.69, "y": 17.41, "name": "Leody Taveras", "team": "BAL", "pa": 481}, {"x": 11.78, "y": 25.14, "name": "Vinnie Pasquantino", "team": "KC", "pa": 480}, {"x": 4.64, "y": 9.46, "name": "Jake Mangum", "team": "PIT", "pa": 479}, {"x": 7.62, "y": 15.92, "name": "Kyle Karros", "team": "COL", "pa": 475}, {"x": 8.99, "y": 15.74, "name": "Vaughn Grissom", "team": "LAA", "pa": 474}, {"x": 10.66, "y": 14.67, "name": "Brett Baty", "team": "NYM", "pa": 473}, {"x": 12.25, "y": 15.71, "name": "Jacob Young", "team": "WSH", "pa": 472}, {"x": 6.78, "y": 8.42, "name": "Henry Bolte", "team": "ATH", "pa": 472}, {"x": 13.8, "y": 25.57, "name": "Wyatt Langford", "team": "TEX", "pa": 471}, {"x": 5.75, "y": 15.28, "name": "Nathan Church", "team": "STL", "pa": 470}, {"x": 14.18, "y": 25.7, "name": "Francisco Lindor", "team": "NYM", "pa": 469}, {"x": 12.66, "y": 19.1, "name": "Tyler Stephenson", "team": "CIN", "pa": 468}, {"x": 11.13, "y": 16.88, "name": "Ronald Acu\u00f1a", "team": "ATL", "pa": 468}, {"x": 12.29, "y": 16.88, "name": "J. T. Realmuto", "team": "PHI", "pa": 468}, {"x": 16.57, "y": 28.8, "name": "Andrew Benintendi", "team": "CWS", "pa": 467}, {"x": 12.64, "y": 19.29, "name": "Juan Soto", "team": "NYM", "pa": 467}, {"x": 12.26, "y": 20.89, "name": "Shea Langeliers", "team": "ATH", "pa": 465}, {"x": 3.33, "y": 9.07, "name": "Justin Crawford", "team": "PHI", "pa": 465}, {"x": 8.49, "y": 17.65, "name": "Evan Carter", "team": "TEX", "pa": 455}, {"x": 14.38, "y": 29.82, "name": "Coby Mayo", "team": "BAL", "pa": 454}, {"x": 10.08, "y": 20.39, "name": "Jos\u00e9 Caballero", "team": "NYY", "pa": 453}, {"x": 15.64, "y": 23.31, "name": "Michael Massey", "team": "KC", "pa": 452}, {"x": 9.15, "y": 17.35, "name": "Spencer Horwitz", "team": "PIT", "pa": 451}, {"x": 11.69, "y": 18.97, "name": "Ryan O'Hearn", "team": "PIT", "pa": 451}, {"x": 5.86, "y": 12.15, "name": "Nathan Lukes", "team": "TOR", "pa": 450}, {"x": 10.51, "y": 16.56, "name": "Troy Johnston", "team": "COL", "pa": 449}, {"x": 10.33, "y": 17.65, "name": "Tyler Soderstrom", "team": "ATH", "pa": 449}, {"x": 12.4, "y": 15.93, "name": "Bryce Eldridge", "team": "SF", "pa": 447}, {"x": 7.68, "y": 20.59, "name": "Nolan Schanuel", "team": "LAA", "pa": 446}, {"x": 12.15, "y": 16.51, "name": "Josh Jung", "team": "TEX", "pa": 444}, {"x": 9.28, "y": 13.76, "name": "Dylan Crews", "team": "WSH", "pa": 441}, {"x": 7.73, "y": 10.18, "name": "Heliot Ramos", "team": "NYY", "pa": 440}, {"x": 13.77, "y": 27.15, "name": "Mickey Moniak", "team": "COL", "pa": 436}, {"x": 14.55, "y": 17.93, "name": "Zack Gelof", "team": "ATH", "pa": 434}, {"x": 8.56, "y": 23.61, "name": "Trevor Larnach", "team": "MIN", "pa": 434}, {"x": 15.06, "y": 18.31, "name": "Corey Seager", "team": "TEX", "pa": 433}, {"x": 12.99, "y": 17.86, "name": "Taylor Walls", "team": "TB", "pa": 432}, {"x": 9.65, "y": 22.55, "name": "Joc Pederson", "team": "TEX", "pa": 431}, {"x": 7.97, "y": 15.86, "name": "Nathaniel Lowe", "team": "CLE", "pa": 429}, {"x": 7.99, "y": 12.01, "name": "Jake Cronenworth", "team": "SD", "pa": 428}, {"x": 8.8, "y": 19.61, "name": "Nick Loftin", "team": "KC", "pa": 428}, {"x": 12.87, "y": 12.8, "name": "Nick Kurtz", "team": "ATH", "pa": 426}, {"x": 10.27, "y": 17.1, "name": "Carson Kelly", "team": "CHC", "pa": 425}, {"x": 7.9, "y": 15.31, "name": "Zach Mckinstry", "team": "DET", "pa": 424}, {"x": 10.74, "y": 17.88, "name": "Colt Keith", "team": "DET", "pa": 423}, {"x": 8.19, "y": 20.0, "name": "Gavin Sheets", "team": "SD", "pa": 421}, {"x": 10.55, "y": 15.85, "name": "Francisco \u00c1lvarez", "team": "NYM", "pa": 419}, {"x": 8.41, "y": 10.04, "name": "Gleyber Torres", "team": "DET", "pa": 417}, {"x": 7.72, "y": 16.16, "name": "Oneil Cruz", "team": "PIT", "pa": 417}, {"x": 2.97, "y": 10.4, "name": "Joey Ortiz", "team": "MIL", "pa": 415}, {"x": 11.57, "y": 23.28, "name": "Angel Mart\u00ednez", "team": "CLE", "pa": 415}, {"x": 7.39, "y": 19.6, "name": "Adley Rutschman", "team": "BOS", "pa": 410}, {"x": 11.45, "y": 20.75, "name": "Mike Yastrzemski", "team": "ATL", "pa": 408}, {"x": 9.65, "y": 26.13, "name": "Casey Schmitt", "team": "SF", "pa": 408}, {"x": 14.13, "y": 27.94, "name": "Byron Buxton", "team": "MIN", "pa": 406}, {"x": 7.57, "y": 21.0, "name": "Richie Palacios", "team": "TB", "pa": 397}, {"x": 12.02, "y": 16.34, "name": "Samuel Basallo", "team": "BAL", "pa": 396}, {"x": 14.93, "y": 18.3, "name": "Colton Cowser", "team": "BAL", "pa": 392}, {"x": 5.12, "y": 19.34, "name": "Drew Gilbert", "team": "SF", "pa": 391}, {"x": 9.22, "y": 13.75, "name": "Jonah Heim", "team": "ATH", "pa": 390}, {"x": 13.92, "y": 25.21, "name": "Austin Wells", "team": "NYY", "pa": 388}, {"x": 6.16, "y": 12.41, "name": "David Hamilton", "team": "MIL", "pa": 386}, {"x": 16.56, "y": 20.54, "name": "Connor Norby", "team": "COL", "pa": 384}, {"x": 13.34, "y": 23.05, "name": "Spencer Steer", "team": "CIN", "pa": 384}, {"x": 11.78, "y": 14.9, "name": "V\u00edctor Caratini", "team": "MIN", "pa": 382}, {"x": 5.45, "y": 13.68, "name": "Sal Frelick", "team": "MIL", "pa": 382}, {"x": 6.97, "y": 14.13, "name": "Carlos Cortes", "team": "ATH", "pa": 381}, {"x": 11.67, "y": 16.79, "name": "Paul Goldschmidt", "team": "NYY", "pa": 377}, {"x": 8.44, "y": 25.11, "name": "Lane Thomas", "team": "ATL", "pa": 374}, {"x": 12.09, "y": 26.4, "name": "Cole Carrigg", "team": "COL", "pa": 371}, {"x": 7.48, "y": 28.32, "name": "Jos\u00e9 Ferm\u00edn", "team": "STL", "pa": 371}, {"x": 7.21, "y": 20.36, "name": "Jonny Deluca", "team": "TB", "pa": 371}, {"x": 5.77, "y": 11.21, "name": "Oswald Peraza", "team": "LAA", "pa": 370}, {"x": 8.75, "y": 21.26, "name": "Ryan Jeffers", "team": "MIN", "pa": 367}, {"x": 6.23, "y": 15.47, "name": "Jorbit Vivas", "team": "WSH", "pa": 366}, {"x": 7.97, "y": 9.13, "name": "Braden Montgomery", "team": "CWS", "pa": 364}, {"x": 7.32, "y": 14.17, "name": "Hao-Yu Lee", "team": "DET", "pa": 363}, {"x": 9.57, "y": 22.03, "name": "Dylan Beavers", "team": "BAL", "pa": 363}, {"x": 7.8, "y": 13.15, "name": "Yainer Diaz", "team": "HOU", "pa": 362}, {"x": 11.87, "y": 27.72, "name": "Jorge Soler", "team": "LAA", "pa": 362}, {"x": 7.43, "y": 9.02, "name": "Jared Triolo", "team": "PIT", "pa": 362}, {"x": 11.1, "y": 16.96, "name": "Ryan Mcmahon", "team": "NYY", "pa": 360}, {"x": 9.9, "y": 9.91, "name": "Brady House", "team": "WSH", "pa": 355}, {"x": 17.94, "y": 23.5, "name": "Kyle Manzardo", "team": "CLE", "pa": 355}, {"x": 9.87, "y": 33.89, "name": "Keibert Ruiz", "team": "WSH", "pa": 355}, {"x": 7.39, "y": 14.23, "name": "Mois\u00e9s Ballesteros", "team": "LAA", "pa": 353}, {"x": 9.41, "y": 14.83, "name": "Jackson Holliday", "team": "BAL", "pa": 353}, {"x": 7.45, "y": 13.06, "name": "Luis Rengifo", "team": "SD", "pa": 353}, {"x": 3.71, "y": 17.9, "name": "Matt Chapman", "team": "SF", "pa": 351}, {"x": 10.34, "y": 16.67, "name": "Tim Tawa", "team": "AZ", "pa": 351}, {"x": 11.0, "y": 18.4, "name": "Andruw Monasterio", "team": "BOS", "pa": 347}, {"x": 7.83, "y": 16.07, "name": "Patrick Bailey", "team": "CLE", "pa": 345}, {"x": 7.84, "y": 18.55, "name": "Jared Young", "team": "NYM", "pa": 343}, {"x": 11.64, "y": 17.62, "name": "Josh Lowe", "team": "LAA", "pa": 342}, {"x": 9.18, "y": 14.22, "name": "Konnor Griffin", "team": "PIT", "pa": 340}, {"x": 4.58, "y": 14.13, "name": "Jacob Wilson", "team": "ATH", "pa": 337}, {"x": 5.69, "y": 22.52, "name": "Curtis Mead", "team": "BOS", "pa": 331}, {"x": 13.18, "y": 18.94, "name": "Joe Mack", "team": "MIA", "pa": 331}, {"x": 9.69, "y": 16.67, "name": "Tommy Edman", "team": "LAD", "pa": 331}, {"x": 3.53, "y": 22.48, "name": "Nick Fortes", "team": "TB", "pa": 323}, {"x": 7.06, "y": 14.95, "name": "Jes\u00fas S\u00e1nchez", "team": "AZ", "pa": 314}, {"x": 6.15, "y": 18.36, "name": "Denzer Guzman", "team": "LAA", "pa": 305}];
+const SLOPE = 0.943819705524248;
+const INTERCEPT = 9.38242792107606;
+const R_VAL = 0.590004092750561;
+
+const tt = document.getElementById("tt");
+function externalTooltip(ctx) {
+  const { chart, tooltip } = ctx;
+  if (tooltip.opacity === 0) { tt.style.opacity = 0; return; }
+  const dp = tooltip.dataPoints[0].raw;
+  tt.innerHTML = `<b>${dp.name}</b> &middot; ${dp.team}<br>PA ${dp.pa} &middot; AA ${dp.x}&deg; &middot; PullAir ${dp.y}%`;
+  tt.style.opacity = 0;
+  tt.style.left = "0px"; tt.style.top = "0px";
+  const ttW = tt.offsetWidth, ttH = tt.offsetHeight;
+  const parent = chart.canvas.parentElement.getBoundingClientRect();
+  const pos = chart.canvas.getBoundingClientRect();
+  const offsetX = pos.left - parent.left;
+  const offsetY = pos.top - parent.top;
+  let left = tooltip.caretX + offsetX + 12;
+  let top  = tooltip.caretY + offsetY - 10;
+  if (left + ttW > parent.width - 4) left = tooltip.caretX + offsetX - ttW - 12;
+  if (top < 4) top = 4;
+  if (top + ttH > parent.height - 4) top = parent.height - ttH - 4;
+  tt.style.left = left + "px";
+  tt.style.top = top + "px";
+  tt.style.opacity = 1;
+}
+
+// Regression line plugin
+const regLinePlugin = {
+  id: "regLine",
+  afterDatasetsDraw(chart) {
+    const { ctx, chartArea, scales } = chart;
+    const xMin = scales.x.min, xMax = scales.x.max;
+    const y1 = SLOPE * xMin + INTERCEPT;
+    const y2 = SLOPE * xMax + INTERCEPT;
+    ctx.save();
+    ctx.strokeStyle = "#825a3f";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(scales.x.getPixelForValue(xMin), scales.y.getPixelForValue(y1));
+    ctx.lineTo(scales.x.getPixelForValue(xMax), scales.y.getPixelForValue(y2));
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+const DOT_R = 5, RING = 2;
+new Chart(document.getElementById("chart"), {
+  type: "scatter",
+  data: {
+    datasets: [{
+      label: "Hitters",
+      data: POINTS,
+      backgroundColor: "rgba(130,90,63,0.35)",
+      borderColor: "#fff",
+      borderWidth: RING,
+      pointRadius: DOT_R,
+      pointHoverRadius: DOT_R + 1
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: "nearest", intersect: true },
+    plugins: {
+      legend: { display: false },
+      tooltip: { enabled: false, external: externalTooltip }
+    },
+    scales: {
+      x: { type: "linear", min: 0, max: 22,
+        title: { display: true, text: "Attack Angle (\u00b0)", color: "#666", font: { size: 12 } },
+        ticks: { color: "#666", font: { size: 11 }, stepSize: 2 },
+        grid: { color: "#e5e5e5" } },
+      y: { type: "linear", min: 0, max: 35,
+        title: { display: true, text: "PullAir% (pulled air balls / BBE)", color: "#666", font: { size: 12 } },
+        ticks: { color: "#666", font: { size: 11 }, stepSize: 5 },
+        grid: { color: "#e5e5e5" } }
+    }
+  },
+  plugins: [regLinePlugin]
+});
+</script>
+</body>
+</html>
