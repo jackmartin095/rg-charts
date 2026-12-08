@@ -2,376 +2,402 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026-27 FA Hitter Park Translation</title>
+<title>FA Hitter Park Translation (v15)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --rg-brown: #825a3f;
-  --rg-brown-tint: #f4ede7;
-  --fg-blue: #336699;
-  --rg-red: #b23b3b;
-  --text: #222222;
-  --muted: #666666;
-  --caption: #7f7f7f;
-  --row-line: #e2e2e2;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; background: #fff; }
-body {
-  font-family: "Lato", Helvetica, Arial, sans-serif;
-  color: var(--text);
-  font-size: 14px;
-}
-.wrap {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 12px 10px 8px;
-}
-.eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-h1 {
-  margin: 0 0 4px;
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--rg-brown);
-  line-height: 1.2;
-}
-.subtitle {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 14px;
-  line-height: 1.4;
-}
-
-table.heatmap {
-  width: 100%;
-  border-collapse: collapse;
-  border-top: 3px solid var(--rg-brown);
-  border-left: 1px solid var(--row-line);
-  border-right: 1px solid var(--row-line);
-  border-bottom: 1px solid var(--row-line);
-  font-variant-numeric: tabular-nums;
-}
-table.heatmap th, table.heatmap td {
-  padding: 7px 6px;
-  text-align: center;
-  font-size: 12px;
-  border: 1px solid var(--row-line);
-}
-table.heatmap th.super {
-  background: var(--rg-brown-tint);
-  color: var(--rg-brown);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 6px 8px;
-  border-top: none;
-  border-bottom: 1px solid var(--row-line);
-}
-table.heatmap th.super.spraygroup {
-  background: var(--rg-brown-tint);
-  color: var(--rg-brown);
-}
-table.heatmap th.super.blank {
-  background: #fff;
-  border: none;
-}
-table.heatmap th.colhead {
-  background: var(--rg-brown);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 7px 6px;
-}
-table.heatmap th.colhead.player {
-  text-align: left;
-  padding-left: 10px;
-}
-table.heatmap th.gap, table.heatmap td.gap {
-  background: #fff;
-  border: none;
-  width: 8px;
-  padding: 0;
-}
-table.heatmap td.player {
-  text-align: left;
-  font-weight: 700;
-  padding: 7px 10px;
-  background: #fafafa;
-  line-height: 1.25;
-}
-table.heatmap td.player .adp {
-  display: block;
-  font-size: 10px;
-  color: var(--muted);
-  font-weight: 400;
-  margin-top: 1px;
-}
-table.heatmap td.meta {
-  background: #fafafa;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* Impact cell: two-line layout */
-table.heatmap td.impact {
-  padding: 5px 4px;
-  line-height: 1.15;
-}
-.impact-pct {
-  font-size: 13px;
-  font-weight: 700;
-  display: block;
-}
-.impact-raw {
-  font-size: 10px;
-  color: var(--muted);
-  display: block;
-  margin-top: 1px;
-  font-weight: 400;
-}
-table.heatmap td.impact.dark-bg .impact-pct,
-table.heatmap td.impact.dark-bg .impact-raw {
-  color: #ffffff;
-}
-table.heatmap td.impact.dark-bg .impact-raw {
-  opacity: 0.85;
-}
-
-/* Spray cells: colored by park reward in that direction */
-table.heatmap td.spray-good { background: rgba(51,102,153,0.28); }
-table.heatmap td.spray-bad  { background: rgba(178,59,59,0.28); }
-table.heatmap td.spray-neutral { background: #ffffff; }
-table.heatmap td.spray-dominant { font-weight: 900; color: var(--text); }
-
-/* Legend */
-.legend {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 11px;
-  color: var(--muted);
-  margin: 10px 0 8px;
-  flex-wrap: wrap;
-}
-.legend strong { color: var(--text); }
-.scale { display: flex; align-items: center; gap: 4px; }
-.scale-swatch { width: 18px; height: 12px; display: inline-block; border: 1px solid #ddd; }
-
-.caption {
-  font-size: 11px;
-  color: var(--caption);
-  margin-top: 6px;
-  line-height: 1.5;
-}
-.byline {
-  font-size: 11px;
-  color: var(--caption);
-  margin-top: 2px;
-  font-weight: 700;
-  text-align: right;
-}
-@media (max-width: 620px) {
-  h1 { font-size: 19px; }
-  body { font-size: 13px; }
-  table.heatmap th, table.heatmap td { padding: 5px 3px; font-size: 11px; }
-  .impact-pct { font-size: 12px; }
-  .impact-raw { font-size: 9px; }
-}
+  :root {
+    --rg-brown: #825a3f;
+    --rg-red: #b23b3b;
+    --fg-blue: #336699;
+    --ink: #222;
+    --muted: #666;
+    --line: #e5e5e5;
+    --divider: #c9c9c9;
+    --cream: #f5efe8;
+    --bg: #fff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .frame {
+    border: 2px solid var(--fg-blue);
+    padding: 22px 26px 18px 26px;
+    margin: 12px;
+    background: #fff;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--rg-brown);
+    margin: 0 0 10px 0;
+    letter-spacing: -0.3px;
+  }
+  .desc {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+    max-width: 92%;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid var(--line);
+  }
+  colgroup col.player-col { width: 16%; }
+  colgroup col.b-col { width: 3.5%; }
+  colgroup col.move-col { width: 12%; }
+  colgroup col.impact-col { width: 7%; }
+  colgroup col.spray-col { width: 7%; }
+  colgroup col.fit-col { width: 8.5%; }
+  thead tr.super th {
+    background: var(--cream);
+    color: var(--rg-brown);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    padding: 8px 4px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    text-transform: uppercase;
+  }
+  thead tr.super th.blank { background: #fff; border: none; }
+  thead tr.cols th {
+    background: var(--rg-brown);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 8px 4px;
+    text-align: center;
+    text-transform: none;
+  }
+  thead tr.cols th.player-head {
+    text-align: left;
+    padding-left: 12px;
+  }
+  thead tr.cols th.sep-left {
+    border-left: 2px solid var(--divider);
+  }
+  thead tr.super th.sep-left {
+    border-left: 2px solid var(--divider);
+  }
+  tbody td {
+    padding: 10px 4px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    font-size: 12px;
+  }
+  tbody tr td.player-cell {
+    text-align: left;
+    font-weight: 700;
+    padding-left: 12px;
+    font-size: 13px;
+  }
+  tbody tr td.player-cell .adp {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  tbody td.side {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  tbody td.move {
+    color: var(--ink);
+    font-weight: 400;
+    white-space: nowrap;
+    padding-left: 6px;
+    padding-right: 10px;
+  }
+  tbody td.impact-cell {
+    position: relative;
+  }
+  tbody td.sep-left {
+    border-left: 2px solid var(--divider);
+  }
+  .pct-main {
+    font-weight: 700;
+    font-size: 14px;
+    display: block;
+    line-height: 1.1;
+  }
+  .pct-sub {
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+    line-height: 1;
+  }
+  tbody td.impact-cell.white .pct-main,
+  tbody td.impact-cell.white .pct-sub { color: #fff; }
+  tbody td.impact-cell.white .pct-sub { opacity: 0.85; }
+  tbody td.fit-cell.white .pct-main { color: #fff; }
+  tbody td.spray-cell {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  tbody td.spray-cell.strong { font-weight: 700; }
+  tbody td.fit-cell {
+    font-weight: 700;
+    font-size: 14px;
+    border-left: 2px solid var(--divider);
+  }
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 14px;
+    padding: 10px 0 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+  }
+  .legend-bar strong { color: var(--ink); font-weight: 900; }
+  .legend-bar .block {
+    display: inline-flex;
+    gap: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .attrib {
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="eyebrow">2027 Fantasy Draft Prep</div>
-  <h1>FA Hitter Park Translation</h1>
-  <p class="subtitle">How each hitter's 2026 batted-ball profile fits their new park. Impact columns: projected % change plus 2026→projected. Spray columns colored by whether the new park rewards or suppresses that direction for this hitter's handedness. Bold number = hitter's dominant spray.</p>
 
-  <table class="heatmap">
+<div class="frame">
+  <h1>FA Hitter Park Translation</h1>
+  <p class="desc">How each hitter's 2026 batted-ball profile fits their new park. Impact columns: projected % change plus 2026→projected. Cells paint neutral when the rounded output doesn't actually shift. Spray columns colored by whether the new park rewards or suppresses that direction for this hitter's handedness.</p>
+
+  <div class="table-wrap">
+  <table>
+    <colgroup>
+      <col class="player-col">
+      <col class="b-col">
+      <col class="move-col">
+      <col class="impact-col">
+      <col class="impact-col">
+      <col class="impact-col">
+      <col class="impact-col">
+      <col class="spray-col">
+      <col class="spray-col">
+      <col class="spray-col">
+      <col class="fit-col">
+    </colgroup>
     <thead>
-      <tr>
-        <th class="super blank" colspan="3"></th>
-        <th class="super" colspan="4">Park-driven % change · 2026 → projected</th>
-        <th class="super blank"></th>
-        <th class="super spraygroup" colspan="3">Spray % (cell color = park reward)</th>
+      <tr class="super">
+        <th class="blank"></th>
+        <th class="blank"></th>
+        <th class="blank"></th>
+        <th colspan="4">Park-Driven % Change · 2026 → Projected</th>
+        <th colspan="3" class="sep-left">Spray % (Cell Color = Park Reward)</th>
+        <th class="blank"></th>
       </tr>
-      <tr>
-        <th class="colhead player">Player</th>
-        <th class="colhead">B</th>
-        <th class="colhead">Move</th>
-        <th class="colhead">HR</th>
-        <th class="colhead">2B</th>
-        <th class="colhead">3B</th>
-        <th class="colhead">1B</th>
-        <th class="gap"></th>
-        <th class="colhead">Pull</th>
-        <th class="colhead">Cent</th>
-        <th class="colhead">Oppo</th>
+      <tr class="cols">
+        <th class="player-head">Player</th>
+        <th>B</th>
+        <th>Move</th>
+        <th>HR</th>
+        <th>3B</th>
+        <th>2B</th>
+        <th>1B</th>
+        <th class="sep-left">Pull</th>
+        <th>Cent</th>
+        <th>Oppo</th>
+        <th>Fit-Adj</th>
       </tr>
     </thead>
     <tbody id="tbody"></tbody>
   </table>
+  </div>
 
-  <div class="legend">
+  <div class="legend-bar">
     <span><strong>Impact cell:</strong></span>
-    <span class="scale">
-      <span class="scale-swatch" style="background: rgba(178,59,59,0.85);"></span>
-      <span class="scale-swatch" style="background: rgba(178,59,59,0.45);"></span>
-      <span class="scale-swatch" style="background: rgba(178,59,59,0.15);"></span>
-      <span>Loss</span>
+    <span class="block">
+      <span class="sw" style="background:#b23b3b"></span>
+      <span class="sw" style="background:#d48080"></span>
+      <span class="sw" style="background:#f0d4d4"></span>
     </span>
-    <span class="scale">
-      <span class="scale-swatch" style="background: rgba(51,102,153,0.15);"></span>
-      <span class="scale-swatch" style="background: rgba(51,102,153,0.45);"></span>
-      <span class="scale-swatch" style="background: rgba(51,102,153,0.85);"></span>
-      <span>Gain</span>
+    <span>Loss</span>
+    <span class="block">
+      <span class="sw" style="background:#d4e0ec"></span>
+      <span class="sw" style="background:#80a0c0"></span>
+      <span class="sw" style="background:#336699"></span>
     </span>
-    <span style="margin-left: 18px;"><strong>Spray cell:</strong></span>
-    <span class="scale">
-      <span class="scale-swatch" style="background: rgba(178,59,59,0.28);"></span>
-      <span>Park suppresses this direction</span>
-    </span>
-    <span class="scale">
-      <span class="scale-swatch" style="background: rgba(51,102,153,0.28);"></span>
-      <span>Park rewards this direction</span>
-    </span>
-    <span class="scale">
-      <span class="scale-swatch" style="background: #fff;"></span>
-      <span>Neutral</span>
-    </span>
+    <span>Gain</span>
+    <span style="margin-left:14px"><strong>Spray cell:</strong></span>
+    <span class="sw" style="background:#f0d4d4"></span>
+    <span>Park suppresses this direction</span>
+    <span class="sw" style="background:#d4e0ec"></span>
+    <span>Park rewards this direction</span>
+    <span class="sw" style="background:#fff"></span>
+    <span>Neutral</span>
   </div>
 
-  <div class="caption">
-    Spray cell color reflects the new park's dimensional and factor-driven reward for that direction (pull, center, or opposite field) given the hitter's handedness. Bold number = hitter's dominant spray direction in 2026. A bold number on a blue cell signals the hitter's shape matches the park's gift; bold on red signals the shape misses the park's reward or lands where it suppresses.
-  </div>
-  <div class="byline">Source: Statcast park factors (2024-26, 3-yr rolling), FanGraphs splits, NFBC ADP · Jack Martin</div>
+  <p class="attrib">Source: Statcast park factors (2024-26, 3-yr rolling), FanGraphs splits, NFBC ADP · Jack Martin</p>
 </div>
 
 <script>
-// Sorted by ADP ascending (most-drafted at top)
-// Each bat carries a `reward` object with 'good' / 'bad' / 'neutral' per direction
-// Encoded from park dimensions + handedness-adjusted factor data
-const bats = [
-  { name: 'Jazz Chisholm Jr.',side: 'L', adp:  71, move: 'NYY→TOR',
-    pct: { HR: -9, DB: +4, TP: +3, SG: +3 },
-    raw: { HR: [19,17],  DB: [16,17], TP: [3,3], SG: [71,73] },
-    spray: { pull:50, cent:29, oppo:21 },
-    reward: { pull:'neutral', cent:'neutral', oppo:'neutral' } },  // Rogers LHH symmetric and neutral
-  { name: 'Seiya Suzuki',     side: 'R', adp: 116, move: 'CHC→SDP',
-    pct: { HR:-30, DB: +5, TP:-30, SG: +1 },
-    raw: { HR: [26,18],  DB: [31,33], TP: [1,1], SG: [89,90] },
-    spray: { pull:38, cent:39, oppo:24 },
-    reward: { pull:'bad', cent:'bad', oppo:'bad' } },  // Petco RHH: whole park suppresses
-  { name: 'Jake Bauers',      side: 'L', adp: 153, move: 'MIL→BOS',
-    pct: { HR: -5, DB:+20, TP: +0, SG: +1 },
-    raw: { HR: [26,25],  DB: [22,26], TP: [2,2], SG: [77,78] },
-    spray: { pull:45, cent:34, oppo:22 },
-    reward: { pull:'neutral', cent:'neutral', oppo:'good' } },  // Fenway LHH: Monster rewards OPPO XBH
-  { name: 'Luis Arraez',      side: 'L', adp: 239, move: 'PHI→NYY',
-    pct: { HR: -2, DB: +0, TP:-20, SG: -4 },
-    raw: { HR: [6,6],    DB: [33,33], TP: [7,6], SG: [139,133] },
-    spray: { pull:31, cent:37, oppo:31 },
-    reward: { pull:'good', cent:'bad', oppo:'bad' } },  // Yankee LHH: pull rewarded by short porch, cent/oppo punished by deep CF
-  { name: 'Alec Bohm',        side: 'R', adp: 342, move: 'PHI→KCR',
-    pct: { HR:-18, DB: +8, TP:+150, SG: -1 },
-    raw: { HR: [15,12],  DB: [29,31], TP: [1,3], SG: [96,95] },
-    spray: { pull:29, cent:43, oppo:28 },
-    reward: { pull:'neutral', cent:'good', oppo:'good' } },  // Kauffman RHH: huge OF rewards gap hitting
-  { name: 'Daulton Varsho',   side: 'L', adp: 493, move: 'HOU→PHI',
-    pct: { HR: +3, DB: +4, TP:+13, SG: +1 },
-    raw: { HR: [12,12],  DB: [23,24], TP: [3,3], SG: [69,70] },
-    spray: { pull:39, cent:37, oppo:24 },
-    reward: { pull:'good', cent:'neutral', oppo:'neutral' } },  // CBP LHH pull-friendly (RF 330, Monty's Angle)
-  { name: 'Gleyber Torres',   side: 'R', adp: 514, move: 'DET→PHI',
-    pct: { HR:+10, DB: +0, TP: +0, SG: +3 },
-    raw: { HR: [8,9],    DB: [13,13], TP: [0,0], SG: [72,74] },
-    spray: { pull:29, cent:32, oppo:39 },
-    reward: { pull:'good', cent:'neutral', oppo:'good' } },  // CBP RHH boost broad, LF/RF both short
-];
+  const bats = [
+    { name: 'Jazz Chisholm Jr.', side: 'L', adp: 71, move: 'NYY→TOR',
+      pct: { HR: -9, DB: +5, TP: +6, SG: +3 },
+      raw: { HR: [19,17], DB: [16,17], TP: [3,3], SG: [71,73] },
+      spray: { pull:50, cent:29, oppo:21 },
+      reward: { pull:'bad', cent:'neutral', oppo:'neutral' },
+      fitAdj: -1.4 },
+    { name: 'Seiya Suzuki', side: 'R', adp: 116, move: 'CHC→SDP',
+      pct: { HR: +4, DB: +2, TP:-27, SG: +2 },
+      raw: { HR: [26,27], DB: [31,32], TP: [1,1], SG: [89,91] },
+      spray: { pull:38, cent:39, oppo:24 },
+      reward: { pull:'neutral', cent:'neutral', oppo:'bad' },
+      fitAdj: +2.7 },
+    { name: 'Jake Bauers', side: 'L', adp: 153, move: 'MIL→BOS',
+      pct: { HR: -5, DB:+29, TP: -5, SG: +1 },
+      raw: { HR: [26,25], DB: [22,28], TP: [2,2], SG: [77,78] },
+      spray: { pull:45, cent:34, oppo:22 },
+      reward: { pull:'neutral', cent:'neutral', oppo:'good' },
+      fitAdj: +3.6 },
+    { name: 'Luis Arraez', side: 'L', adp: 239, move: 'PHI→NYY',
+      pct: { HR: -3, DB: +0, TP:-13, SG: -4 },
+      raw: { HR: [6,6], DB: [33,33], TP: [7,6], SG: [139,133] },
+      spray: { pull:31, cent:37, oppo:31 },
+      reward: { pull:'bad', cent:'neutral', oppo:'bad' },
+      fitAdj: -3.5 },
+    { name: 'Alec Bohm', side: 'R', adp: 342, move: 'PHI→KCR',
+      pct: { HR: -3, DB: +8, TP:+12, SG: -1 },
+      raw: { HR: [15,14], DB: [29,31], TP: [1,1], SG: [96,95] },
+      spray: { pull:29, cent:43, oppo:28 },
+      reward: { pull:'neutral', cent:'good', oppo:'neutral' },
+      fitAdj: +0.6 },
+    { name: 'Daulton Varsho', side: 'L', adp: 493, move: 'HOU→PHI',
+      pct: { HR: +4, DB: +4, TP:+14, SG: +1 },
+      raw: { HR: [12,12], DB: [23,24], TP: [3,3], SG: [69,70] },
+      spray: { pull:39, cent:37, oppo:24 },
+      reward: { pull:'good', cent:'neutral', oppo:'neutral' },
+      fitAdj: +3.4 },
+  ];
 
-function impactColor(pct) {
-  if (pct === 0) return 'rgba(230,230,230,0.35)';
-  const mag = Math.min(Math.abs(pct) / 30, 1);
-  const alpha = 0.10 + mag * 0.75;
-  if (pct > 0) return 'rgba(51,102,153,' + alpha.toFixed(2) + ')';
-  return 'rgba(178,59,59,' + alpha.toFixed(2) + ')';
-}
-function pctText(pct) {
-  if (pct === 0) return '0%';
-  return (pct > 0 ? '+' : '') + pct + '%';
-}
-function rawText(raw) {
-  return raw[0] + ' → ' + raw[1];
-}
-function dominant(spray) {
-  const max = Math.max(spray.pull, spray.cent, spray.oppo);
-  return { pull: spray.pull === max, cent: spray.cent === max, oppo: spray.oppo === max };
-}
+  function pctColor(p, actual, projected) {
+    if (actual === projected) {
+      return { bg: '#ffffff', dark: false };
+    }
+    const cap = 30;
+    const clipped = Math.max(-cap, Math.min(cap, p));
+    const t = Math.abs(clipped) / cap;
+    if (clipped < 0) {
+      const alpha = t * 0.85;
+      return { bg: `rgba(178,59,59,${alpha.toFixed(3)})`, dark: alpha >= 0.55 };
+    } else if (clipped > 0) {
+      const alpha = t * 0.85;
+      return { bg: `rgba(51,102,153,${alpha.toFixed(3)})`, dark: alpha >= 0.55 };
+    } else {
+      return { bg: '#ffffff', dark: false };
+    }
+  }
 
-const tbody = document.getElementById('tbody');
+  function fitColor(p) {
+    const cap = 5;
+    const clipped = Math.max(-cap, Math.min(cap, p));
+    const t = Math.abs(clipped) / cap;
+    if (clipped < 0) {
+      const alpha = t * 0.85;
+      return { bg: `rgba(178,59,59,${alpha.toFixed(3)})`, dark: alpha >= 0.55 };
+    } else if (clipped > 0) {
+      const alpha = t * 0.85;
+      return { bg: `rgba(51,102,153,${alpha.toFixed(3)})`, dark: alpha >= 0.55 };
+    } else {
+      return { bg: '#ffffff', dark: false };
+    }
+  }
 
-bats.forEach(b => {
-  const dom = dominant(b.spray);
-  const tr = document.createElement('tr');
+  function rewardColor(r) {
+    if (r === 'good') return '#d4e0ec';
+    if (r === 'bad')  return '#f0d4d4';
+    return '#ffffff';
+  }
 
-  const tdP = document.createElement('td');
-  tdP.className = 'player';
-  tdP.innerHTML = b.name + '<span class="adp">ADP ' + b.adp + '</span>';
-  tr.appendChild(tdP);
+  function fmtPct(p) {
+    const sign = p > 0 ? '+' : (p < 0 ? '' : '');
+    return `${sign}${p}%`;
+  }
 
-  const tdS = document.createElement('td');
-  tdS.className = 'meta';
-  tdS.textContent = b.side;
-  tr.appendChild(tdS);
+  function fmtRaw(arr) {
+    return `${arr[0]} → ${arr[1]}`;
+  }
 
-  const tdM = document.createElement('td');
-  tdM.className = 'meta';
-  tdM.textContent = b.move;
-  tr.appendChild(tdM);
+  const tbody = document.getElementById('tbody');
+  const catKeys = [['HR','HR'],['TP','3B'],['DB','2B'],['SG','1B']];
+  const sprayKeys = ['pull','cent','oppo'];
 
-  ['HR', 'DB', 'TP', 'SG'].forEach(k => {
-    const td = document.createElement('td');
-    td.className = 'impact';
-    const v = b.pct[k];
-    td.style.background = impactColor(v);
-    const mag = Math.min(Math.abs(v) / 30, 1);
-    const alpha = v === 0 ? 0 : 0.10 + mag * 0.75;
-    if (alpha >= 0.55) td.classList.add('dark-bg');
-    const pctSpan = document.createElement('span');
-    pctSpan.className = 'impact-pct';
-    pctSpan.textContent = pctText(v);
-    const rawSpan = document.createElement('span');
-    rawSpan.className = 'impact-raw';
-    rawSpan.textContent = rawText(b.raw[k]);
-    td.appendChild(pctSpan);
-    td.appendChild(rawSpan);
-    tr.appendChild(td);
+  bats.forEach(b => {
+    const tr = document.createElement('tr');
+    const maxSpray = Math.max(b.spray.pull, b.spray.cent, b.spray.oppo);
+
+    let html = '';
+    html += `<td class="player-cell">${b.name}<span class="adp">ADP ${b.adp}</span></td>`;
+    html += `<td class="side">${b.side}</td>`;
+    html += `<td class="move">${b.move}</td>`;
+
+    catKeys.forEach(([k]) => {
+      const p = b.pct[k];
+      const [actual, projected] = b.raw[k];
+      const c = pctColor(p, actual, projected);
+      const cls = c.dark ? 'white' : '';
+      html += `<td class="impact-cell ${cls}" style="background:${c.bg}">
+                 <span class="pct-main">${fmtPct(p)}</span>
+                 <span class="pct-sub">${fmtRaw(b.raw[k])}</span>
+               </td>`;
+    });
+
+    sprayKeys.forEach((sk, idx) => {
+      const pct = b.spray[sk];
+      const bg = rewardColor(b.reward[sk]);
+      const isMax = pct === maxSpray;
+      const strongCls = isMax ? 'strong' : '';
+      const sepCls = idx === 0 ? 'sep-left' : '';
+      html += `<td class="spray-cell ${strongCls} ${sepCls}" style="background:${bg}">${pct}</td>`;
+    });
+
+    const fc = fitColor(b.fitAdj);
+    const fcls = fc.dark ? 'white' : '';
+    html += `<td class="fit-cell ${fcls}" style="background:${fc.bg}">${fmtPct(b.fitAdj)}</td>`;
+
+    tr.innerHTML = html;
+    tbody.appendChild(tr);
   });
-
-  const tdG = document.createElement('td');
-  tdG.className = 'gap';
-  tr.appendChild(tdG);
-
-  ['pull', 'cent', 'oppo'].forEach(k => {
-    const td = document.createElement('td');
-    const r = b.reward[k];
-    if (r === 'good') td.classList.add('spray-good');
-    else if (r === 'bad') td.classList.add('spray-bad');
-    else td.classList.add('spray-neutral');
-    if (dom[k]) td.classList.add('spray-dominant');
-    td.textContent = b.spray[k];
-    tr.appendChild(td);
-  });
-
-  tbody.appendChild(tr);
-});
 </script>
+
 </body>
 </html>
