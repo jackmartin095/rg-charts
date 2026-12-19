@@ -54,9 +54,10 @@ const sx = x => M.l + (x - xs[A]) / (xs[Z] - xs[A]) * (W - M.l - M.r);
 const py = v => midY + v * k;
 
 function draw() {
-  const narrow = svg.clientWidth < 620;
-  W = 900; H = narrow ? 1000 : 640; M = { l: 30, r: 14, t: 8, b: narrow ? 60 : 34 };
-  FS = Math.max(1, 0.6 * W / svg.clientWidth);
+  const narrow = svg.clientWidth < 480;
+  W = 900; H = narrow ? 1000 : 640;
+  FS = Math.max(1, W / svg.clientWidth);
+  M = { l: 30, r: 14, t: 8, b: 36 * FS };
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const bw = D.modes[mode].w, nb = D.modes[mode].nbins;
   A = Math.round(bw / 2 + 0.5) - 1; Z = Math.round((nb - 0.5) * bw + 0.5) - 1;   // indices of first/last block centers
